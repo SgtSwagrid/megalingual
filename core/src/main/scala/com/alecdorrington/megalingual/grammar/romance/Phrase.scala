@@ -1,4 +1,8 @@
-package com.alecdorrington.megalingual.grammar
+package com.alecdorrington.megalingual.grammar.romance
+
+import com.alecdorrington.megalingual.grammar.{
+  Countable, Gender, Number, Spelling,
+}
 
 /**
   * A noun in one number, which its language's determiners go before.

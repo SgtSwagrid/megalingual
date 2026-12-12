@@ -115,7 +115,8 @@ word chosen apart (by a variety, a setting, a user) is written once and inflecte
 `Countable` is a word's form for each plural category (`Countable("task", "tasks").counting(3,
 BritishEnglish)` is `"3 tasks"`), however finely the language divides them. Each language
 package holds its nouns, adjectives and verbs, every form given or, through `regular`, made by the
-language's usual rules, and every irregular form written out whole.
+language's usual rules, and every irregular form written out whole. What a family of languages
+shares, and no other, is in that family's package: `romance` (`Agreement`, `Phrase`) and `nordic`.
 
 ```scala
 import com.alecdorrington.megalingual.grammar.Gender.Feminine

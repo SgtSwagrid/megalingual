@@ -1,8 +1,7 @@
 package com.alecdorrington.megalingual.grammar.dutch
 
-import com.alecdorrington.megalingual.grammar.{
-  Conjugated, Imperatives, Persons, Spelling,
-}
+import com.alecdorrington.megalingual.grammar.{Conjugated, Imperatives, Persons}
+import com.alecdorrington.megalingual.grammar.germanic.Prefixes
 
 /**
   * A Dutch verb. Its command is the same however one is addressed, and `u`
@@ -78,5 +77,5 @@ object Verb:
       if stem.endsWith("t") || stem.endsWith("d") then ""
       else if !voiced && voiceless.exists(stem.endsWith) then "t"
       else "d"
-    val start = if Spelling.prefixed(infinitive, prefixes) then "" else "ge"
+    val start = if Prefixes.prefixed(infinitive, prefixes) then "" else "ge"
     s"$start$stem$ending"

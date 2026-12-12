@@ -2,6 +2,7 @@ package com.alecdorrington.megalingual.grammar
 
 import com.alecdorrington.megalingual.grammar.Gender.{Feminine, Masculine}
 import com.alecdorrington.megalingual.grammar.Number.{Plural, Singular}
+import com.alecdorrington.megalingual.grammar.romance.Agreement
 import munit.FunSuite
 
 class RomanceSuite extends FunSuite:
@@ -531,4 +532,15 @@ class RomanceSuite extends FunSuite:
     assertEquals(
       portuguese.Verb.regular("classificar").imperative.formalPlural,
       "classifiquem",
+    )
+
+  test("A word agrees with a gender and a number"):
+    val forms = Agreement("nuevo", "nueva", "nuevos", "nuevas")
+    assertEquals(
+      forms(Gender.Feminine, Number.Plural),
+      "nuevas",
+    )
+    assertEquals(
+      forms(Gender.Masculine, Number.Singular),
+      "nuevo",
     )

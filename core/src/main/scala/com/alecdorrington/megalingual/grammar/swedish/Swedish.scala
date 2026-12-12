@@ -1,8 +1,7 @@
 package com.alecdorrington.megalingual.grammar.swedish
 
-import com.alecdorrington.megalingual.grammar.{
-  Gender, Number, Spelling, Suffixed, Tensed,
-}
+import com.alecdorrington.megalingual.grammar.{Gender, Number, Spelling}
+import com.alecdorrington.megalingual.grammar.nordic.{Suffixed, Tensed}
 
 /**
   * A Swedish noun.

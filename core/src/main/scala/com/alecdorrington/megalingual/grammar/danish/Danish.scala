@@ -1,6 +1,7 @@
 package com.alecdorrington.megalingual.grammar.danish
 
-import com.alecdorrington.megalingual.grammar.{Gender, Number, Suffixed, Tensed}
+import com.alecdorrington.megalingual.grammar.{Gender, Number}
+import com.alecdorrington.megalingual.grammar.nordic.{Suffixed, Tensed}
 
 /**
   * A Danish noun.

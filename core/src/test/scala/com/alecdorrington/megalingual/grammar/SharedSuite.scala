@@ -31,14 +31,3 @@ class SharedSuite extends FunSuite:
       "zadania",
     )
     assertEquals(zadanie.of(5, Language.Polish), "zadań")
-
-  test("A word agrees with a gender and a number"):
-    val forms = Agreement("nuevo", "nueva", "nuevos", "nuevas")
-    assertEquals(
-      forms(Gender.Feminine, Number.Plural),
-      "nuevas",
-    )
-    assertEquals(
-      forms(Gender.Masculine, Number.Singular),
-      "nuevo",
-    )
