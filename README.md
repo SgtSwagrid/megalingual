@@ -108,6 +108,43 @@ val app = div(
 (`Intl.region("CH", German)` is `"Schweiz"`). The picker's stylesheet goes in the page's head,
 so a picker inside a shadow root is unstyled.
 
+### Putting words into phrases
+
+The core's `grammar` package holds what an app needs to put one word into many phrases, so that a
+word chosen apart (by a variety, a setting, a user) is written once and inflected where it goes.
+`Countable` is a word's form for each plural category (`Countable("task", "tasks").counting(3,
+BritishEnglish)` is `"3 tasks"`), however finely the language divides them. Each language
+package holds its nouns, adjectives and verbs, every form given or, through `regular`, made by the
+language's usual rules, and every irregular form written out whole.
+
+```scala
+import com.alecdorrington.megalingual.grammar.Gender.Feminine
+import com.alecdorrington.megalingual.grammar.Number.Plural
+import com.alecdorrington.megalingual.grammar.{english, portuguese}
+
+english.Verb.regular("grade").agent.plural                     // "graders"
+val senha = portuguese.Noun.regular("senha", Feminine)
+senha.the                                                      // "a senha"
+senha.in(Plural).after("de")                                   // "das senhas"
+portuguese.Adjective.regular("excluído")(Feminine, Plural)     // "excluídas"
+portuguese.Verb.regular("iniciar").followedBy("sessão").imperative.formal // "inicie sessão"
+```
+
+| Package | Nouns | Adjectives | Verbs |
+| --- | --- | --- | --- |
+| `english` | Singular and plural; `a` or `an` | | Base, third person, past, participle, gerund and agent (`grader`) |
+| `spanish`, `portuguese`, `french`, `italian`, `catalan` | Gender; definite and indefinite articles, demonstrative, formal possessive, and an article joined to a preposition (`del`, `às`, `aux`, `nelle`, `pels`), as a `Phrase` | Four forms agreeing in gender and number (`Agreement`) | Infinitive, gerund, participle, present tense (`Persons`) and the commands to each way of addressing someone (`Imperatives`) |
+| `german` | Gender and the four cases, with every determiner (`der`, `ein`, `kein`, `dieser`, `Ihr`) and the adjectives after it declined | Declined strong, weak or mixed by the determiner before it | Infinitive, present tense, participle and commands, and separable prefixes |
+| `dutch` | `de` and `het`; determiners, and adjectives inflected after them | Uninflected and inflected | Infinitive, present tense, participle and command |
+| `swedish`, `danish`, `norwegian` | Indefinite and definite, singular and plural, and the indefinite article | Common, neuter and plural | Infinitive, present, past, supine and command |
+
+Every verb's forms can be followed by more words (`followedBy`), for a phrasal verb (`sign in`,
+`poner nota`), and every type is a case class, so an irregular word is written out whole or made
+regularly and changed with `copy`. The regular rules ask nothing of a word's stress, so a word
+whose form depends on it (Spanish `el agua`, a doubling English verb, a French aspirated `h`) says
+so explicitly. Languages whose words take many cases, as Polish does, have none of this yet:
+`Case` and `Countable` already hold what they will need.
+
 ### Saying words aloud
 
 `megalingual-web` holds what the browser knows of its reader's languages (`Browser.preferences`, from
