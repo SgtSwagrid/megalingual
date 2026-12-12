@@ -1,7 +1,5 @@
 package com.alecdorrington.megalingual.grammar.english
 
-import com.alecdorrington.megalingual.grammar.Spelling
-
 /**
   * An English verb.
   *
@@ -69,7 +67,8 @@ object Verb:
     * @return
     *   The verb.
     */
-  def doubling(base: String): Verb = written(base, Spelling.doubled(base))
+  def doubling(base: String): Verb =
+    written(base, EnglishSpelling.doubled(base))
 
   /** A regular verb whose endings follow `stem`. */
   private def written(base: String, stem: String): Verb = Verb(

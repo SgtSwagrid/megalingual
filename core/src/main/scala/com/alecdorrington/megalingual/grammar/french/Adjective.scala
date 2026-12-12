@@ -1,6 +1,7 @@
 package com.alecdorrington.megalingual.grammar.french
 
-import com.alecdorrington.megalingual.grammar.{Agreement, Spelling}
+import com.alecdorrington.megalingual.grammar.Spelling
+import com.alecdorrington.megalingual.grammar.romance.Agreement
 
 /** French adjectives and participles, which agree as [[Agreement]]s. */
 object Adjective:

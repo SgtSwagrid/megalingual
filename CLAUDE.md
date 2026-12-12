@@ -101,16 +101,19 @@ the language lists and pickers Themis and Codeswitch each had, and holds whateve
   resets it, lest it inherit a page's). Every
   name shown, the button's too, carries its language's `lang` and `dir`. Everything touching the browser's `Intl`
   falls back to a plain rule where it is missing.
-- `grammar` (core) holds what apps need to put words into phrases. Its shared types are `Gender`, `Number`,
-  `Case`, `Countable` (forms by plural category), `Persons`, `Imperatives` and `Agreement`, and the traits each
-  language's own types extend: `Gendered` (nouns whose determiners agree with them, through a `Phrase` and
-  their language's `Determiners`), `Conjugated[V]` (verbs by person, `followedBy` over `map`), `Suffixed` and
-  `Tensed[V]` (Scandinavian nouns and verbs). Each language is a subpackage (`english`, `spanish`, `portuguese`,
-  `french`, `italian`, `catalan`, `german`, `dutch`, `swedish`, `danish`, `norwegian`) of case classes whose
-  `regular` (and the like) make every form by the language's usual rules, with `Spelling` (package-private) for
-  what several share. Rules never guess what depends on stress or a word's history: a word saying so takes a
+- `grammar` (core) holds what apps need to put words into phrases. It holds only what any language could use:
+  `Gender`, `Number`, `Case`, `Countable` (forms by plural category), `Persons`, `Imperatives` and
+  `Conjugated[V]` (verbs by person, `followedBy` over `map`). What one family alone has lives in that family's
+  package: `romance` (`Agreement`, and `Gendered`, nouns whose determiners agree with them, through a `Phrase`
+  and their language's `Determiners`), `nordic` (`Suffixed` and `Tensed[V]`, nouns with their article as an
+  ending and verbs by tense) and `germanic` (`Prefixes`, package-private). Each language is a subpackage
+  (`english`, `spanish`, `portuguese`, `french`, `italian`, `catalan`, `german`, `dutch`, `swedish`, `danish`,
+  `norwegian`) of case classes whose `regular` (and the like) make every form by the language's usual rules,
+  with `Spelling` (package-private) for what languages of several families share and a helper of the language's
+  own for what only it needs (`EnglishSpelling`). A type moves into `grammar` itself only once languages of two
+  families share it. Rules never guess what depends on stress or a word's history: a word saying so takes a
   field (`stressedA`, `aspirated`, `weak`) or is written out whole, and a prefix is taken only where the rest
-  begins as a word may (`Spelling.prefixed`, so not `bellen`). Each rule is tested against known forms in
+  begins as a word may (`Prefixes.prefixed`, so not `bellen`). Each rule is tested against known forms in
   `grammar/*Suite`; a language added needs its tests, and an app needing one adds it here.
 - The Laminar module's tests run in Node, with no DOM, so they test only what builds no element.
 - Omnibrowser's `omnibrowser-megalingual` (`D:\omnibrowser`) and Code Switch are built against a release of this

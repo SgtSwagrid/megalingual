@@ -1,6 +1,7 @@
 package com.alecdorrington.megalingual.grammar.italian
 
-import com.alecdorrington.megalingual.grammar.{Agreement, Gender, Spelling}
+import com.alecdorrington.megalingual.grammar.{Gender, Spelling}
+import com.alecdorrington.megalingual.grammar.romance.Agreement
 
 /** Italian adjectives and participles, which agree as [[Agreement]]s. */
 object Adjective:

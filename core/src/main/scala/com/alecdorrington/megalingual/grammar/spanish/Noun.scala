@@ -1,7 +1,8 @@
 package com.alecdorrington.megalingual.grammar.spanish
 
-import com.alecdorrington.megalingual.grammar.{
-  Agreement, Determiners as Of, Gender, Gendered, Number, Phrase, Spelling,
+import com.alecdorrington.megalingual.grammar.{Gender, Number, Spelling}
+import com.alecdorrington.megalingual.grammar.romance.{
+  Agreement, Determiners as Of, Gendered, Phrase,
 }
 
 /**

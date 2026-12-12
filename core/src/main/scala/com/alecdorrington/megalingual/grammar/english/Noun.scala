@@ -73,13 +73,14 @@ private[english] object Rules:
 
   /** A plural, or a third person singular, by the usual rule. */
   def plural(word: String): String =
-    if Spelling.endsInConsonantY(word) then Spelling.ending(word, 1, "ies")
+    if EnglishSpelling.endsInConsonantY(word) then
+      Spelling.ending(word, 1, "ies")
     else if sibilant(word) then word + "es"
     else word + "s"
 
   /** A word with an ending beginning with `e`, as `ed` or `er`. */
   def withE(word: String, suffix: String): String =
-    if Spelling.endsInConsonantY(word) then
+    if EnglishSpelling.endsInConsonantY(word) then
       Spelling.ending(word, 1, "i" + suffix)
     else if word.endsWith("e") then word + suffix.drop(1)
     else word + suffix

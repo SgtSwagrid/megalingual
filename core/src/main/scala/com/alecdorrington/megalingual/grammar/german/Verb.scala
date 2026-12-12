@@ -1,8 +1,7 @@
 package com.alecdorrington.megalingual.grammar.german
 
-import com.alecdorrington.megalingual.grammar.{
-  Conjugated, Imperatives, Persons, Spelling,
-}
+import com.alecdorrington.megalingual.grammar.{Conjugated, Imperatives, Persons}
+import com.alecdorrington.megalingual.grammar.germanic.Prefixes
 
 /**
   * A German verb. The formal forms are those of `Sie`: the third person plural,
@@ -125,6 +124,6 @@ object Verb:
   /** The participle: `ge` before, unless inseparable or in `-ieren`. */
   private def participle(infinitive: String, form: String): String =
     if infinitive.endsWith("ieren") ||
-      Spelling.prefixed(infinitive, inseparable)
+      Prefixes.prefixed(infinitive, inseparable)
     then form
     else "ge" + form

@@ -1,4 +1,6 @@
-package com.alecdorrington.megalingual.grammar
+package com.alecdorrington.megalingual.grammar.romance
+
+import com.alecdorrington.megalingual.grammar.{Gender, Number}
 
 /**
   * A word agreeing with a noun in gender and number, as an adjective, a
