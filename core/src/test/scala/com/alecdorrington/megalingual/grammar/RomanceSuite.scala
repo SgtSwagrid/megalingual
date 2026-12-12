@@ -508,3 +508,27 @@ class RomanceSuite extends FunSuite:
       catalan.Verb.regular("perdre").participle,
       "perdut",
     )
+
+  test(
+    "Spanish and Portuguese -car and -gar verbs keep their sound in commands",
+  ):
+    assertEquals(
+      spanish.Verb.regular("agregar").imperative.formal,
+      "agregue",
+    )
+    assertEquals(
+      spanish.Verb.regular("verificar").imperative.formal,
+      "verifique",
+    )
+    assertEquals(
+      portuguese.Verb.regular("buscar").imperative.formal,
+      "busque",
+    )
+    assertEquals(
+      portuguese.Verb.regular("pagar").imperative.formal,
+      "pague",
+    )
+    assertEquals(
+      portuguese.Verb.regular("classificar").imperative.formalPlural,
+      "classifiquem",
+    )
