@@ -24,7 +24,7 @@ Add the desired components to your `build.sbt` file:
 // Core (required)
 libraryDependencies += "com.alecdorrington" %% "megalingual" % "{version}"
 
-// Laminar language picker component
+// Laminar language picker, and numbers and dates as a language writes them
 libraryDependencies += "com.alecdorrington" %% "megalingual-laminar" % "{version}"
 
 // The browser's languages and voices, for Scala.js
@@ -107,6 +107,63 @@ val app = div(
 `Intl` sorts and lists names as a language does, and names regions as it does
 (`Intl.region("CH", German)` is `"Schweiz"`). The picker's stylesheet goes in the page's head,
 so a picker inside a shadow root is unstyled.
+
+### Numbers and dates
+
+`Intl` also writes numbers and moments as a language does, through the browser's own formatters,
+each made once for a language and kept. A moment is its milliseconds since the epoch, as
+`Date.now()` counts them, read in the browser's time zone unless another is named.
+
+```scala
+import com.alecdorrington.megalingual.Language.*
+import com.alecdorrington.megalingual.laminar.Intl
+import com.alecdorrington.megalingual.laminar.Intl.{Detail, Sign}
+
+Intl.number(1234567, German)                                // "1.234.567"
+Intl.number(1234.56, BritishEnglish, decimals = 1)          // "1,234.6"
+Intl.number(1.5, BritishEnglish, 1, Sign.ExceptZero)        // "+1.5"
+Intl.percent(0.71, French)                                  // "71 %"
+
+val published = 1709640000000.0                             // Noon in UTC, 5 March 2024.
+Intl.date(published, BritishEnglish)                        // "05/03/2024"
+Intl.date(published, German, Detail.Day)                    // "5. März"
+Intl.date(published, AmericanEnglish, Detail.Time)          // "3/5/2024, 12:00:00 PM"
+Intl.relative(published, published + 300000, French)        // "il y a 5 minutes"
+Intl.relative(published, published + 864000000.0, English)  // "Mar 5", once a week has passed
+```
+
+### Elements within a phrase
+
+A translated phrase is a function from the names of what it speaks of to its text, each language
+putting the names where it will. `Slotted` (in the core) cuts such a phrase apart at its names, so
+that an element may stand for each: a link within a sentence, in whichever order the language has
+them. Its `text` is the phrase in plain text, for an `aria-label`, and `megalingual-laminar` gives
+its `children`, the words with an element for each thing.
+
+```scala
+import com.alecdorrington.megalingual.Slotted
+import com.alecdorrington.megalingual.laminar.*
+import com.raquo.laminar.api.L.*
+
+case class Book(title: String, page: String)
+
+val emma    = Book("Emma", "/books/emma")
+val ulysses = Book("Ulysses", "/books/ulysses")
+
+def borrowed(first: String, second: String): String =
+  s"Readers of $first also borrowed $second."
+
+val phrase = Slotted(emma, ulysses)(_.title)(borrowed)
+
+p(
+  aria.label := phrase.text, // "Readers of Emma also borrowed Ulysses."
+  phrase.children(book => a(href := book.page, book.title)),
+)
+```
+
+A thing the phrase names twice has two elements, and one it leaves out has none. The phrase must
+put each name into its text whole: one choosing its words by a name's letters (an article elided
+before a vowel) has the right `text`, but is cut as it reads for a name that is no word.
 
 ### Putting words into phrases
 

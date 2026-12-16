@@ -115,6 +115,19 @@ the language lists and pickers Themis and Codeswitch each had, and holds whateve
   field (`stressedA`, `aspirated`, `weak`) or is written out whole, and a prefix is taken only where the rest
   begins as a word may (`Prefixes.prefixed`, so not `bellen`). Each rule is tested against known forms in
   `grammar/*Suite`; a language added needs its tests, and an app needing one adds it here.
+- `Intl` (in `laminar`, though it touches no Laminar) is the one place the browser's `Intl` is asked anything:
+  sorting, lists, region names, and numbers (`number`, `percent`, by `decimals` and a `Sign`), moments (`date`, by a
+  `Detail` and an optional time zone; a moment is milliseconds since the epoch) and `relative` (how long ago or
+  ahead, a date once a week away). Every formatter comes from its one private `formatter`, which makes each once
+  for a kind, language and options (a `Seq` of string pairs, its cache's key) and keeps it, its failure too, and
+  asks for the language's lineage's codes. A new use of `Intl` goes through it, with a plain fallback. Node has
+  full ICU, so `IntlSuite` tests real output; it names a time zone for every date, and makes every kind of space
+  plain where browsers differ.
+- `Slotted` (core) cuts a phrase (a function from names to text) at the names, so that elements may stand for them:
+  it asks the phrase once with the names, for its `text`, and once with private-use markers (`U+E000`, the index,
+  `U+E001`), for its `parts`, so a thing named twice is there twice and one dropped is not. `laminar`'s `children`
+  (an extension, in `Placed.scala`) asks for an element at each place, as one element has only one. A phrase
+  choosing words by a name's letters has the right text but is cut as it reads for a marker.
 - The Laminar module's tests run in Node, with no DOM, so they test only what builds no element.
 - Omnibrowser's `omnibrowser-megalingual` (`D:\omnibrowser`) and Code Switch are built against a release of this
   library, so a change to `Language`'s API needs them moved to the next release, Omnibrowser first, as Code Switch
