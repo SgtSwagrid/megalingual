@@ -102,8 +102,8 @@ class SlottedSuite extends FunSuite:
     assertEquals(
       cut(s"a ${ marker(0) } b ${ marker(7) }", 1),
       List(
-        Left("a "),
-        Right(0),
-        Left(s" b ${ marker(7) }"),
+        Words("a "),
+        Thing(0),
+        Words(s" b ${ marker(7) }"),
       ),
     )

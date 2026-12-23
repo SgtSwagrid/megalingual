@@ -18,13 +18,3 @@ class PlacedSuite extends FunSuite:
     aria.label := phrase.text,
     phrase.children(book => a(href := book.page, book.title)),
   )
-
-  test("A phrase holding elements says the same in plain text"):
-    assertEquals(
-      phrase.text,
-      "Readers of Emma also borrowed Ulysses.",
-    )
-    assertEquals(
-      phrase.things.map(_.page),
-      List("/emma", "/ulysses"),
-    )

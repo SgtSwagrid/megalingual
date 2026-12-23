@@ -115,7 +115,7 @@ the language lists and pickers Themis and Codeswitch each had, and holds whateve
   field (`stressedA`, `aspirated`, `weak`) or is written out whole, and a prefix is taken only where the rest
   begins as a word may (`Prefixes.prefixed`, so not `bellen`). Each rule is tested against known forms in
   `grammar/*Suite`; a language added needs its tests, and an app needing one adds it here.
-- `Intl` (in `laminar`, though it touches no Laminar) is the one place the browser's `Intl` is asked anything:
+- `Intl` (in `web`, which `laminar` depends on for it) is the one place the browser's `Intl` is asked anything:
   sorting, lists, region names, and numbers (`number`, `percent`, by `decimals` and a `Sign`), moments (`date`, by a
   `Detail` and an optional time zone; a moment is milliseconds since the epoch) and `relative` (how long ago or
   ahead, a date once a week away). Every formatter comes from its one private `formatter`, which makes each once

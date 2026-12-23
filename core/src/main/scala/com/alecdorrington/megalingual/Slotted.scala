@@ -174,11 +174,9 @@ object Slotted:
     cut(
       phrase(things.indices.toList.map(marker)),
       things.length,
-    ).map:
-      case Left(words) => Part.Words(words)
-      case Right(slot) => Part.Thing(things(slot)),
+    ),
     phrase(things.map(name)),
-  )
+  ).map(things)
 
   /**
     * Cuts a marked text at its markers.
@@ -193,25 +191,27 @@ object Slotted:
     *   The text's words, none of them empty, and the indices its markers name,
     *   in the text's order.
     */
-  private[megalingual] def cut
-    (marked: String, count: Int)
-    : List[Either[String, Int]] =
+  private[megalingual] def cut(marked: String, count: Int): List[Part[Int]] =
     val found  = markers.findAllMatchIn(marked).filter(index(_) < count).toList
     val starts = 0 :: found.map(_.end)
     val ends   = found.map(_.start) :+ marked.length
     val words  = starts
       .zip(ends)
-      .map((start, end) => Left(marked.substring(start, end)))
-    val slots = found.map(at => Right(index(at)))
+      .map((start, end) => Part.Words(marked.substring(start, end)))
+    val slots = found.map(at => Part.Thing(index(at)))
     words
-      .zipAll(slots.map(Some(_)), Left(""), None)
+      .zipAll(
+        slots.map(Some(_)),
+        Part.Words(""),
+        None,
+      )
       .flatMap((between, slot) => between :: slot.toList)
-      .filterNot(_ == Left(""))
+      .filterNot(_ == Part.Words(""))
 
   /** What stands for the name of the thing at an index, to find its place. */
-  private[megalingual] def marker(index: Int): String = s"$index"
+  private[megalingual] def marker(index: Int): String = s"\uE000$index\uE001"
 
-  private val markers = "(\\d{1,9})".r
+  private val markers = "\uE000(\\d{1,9})\uE001".r
 
   private def index(found: scala.util.matching.Regex.Match): Int = found
     .group(1)

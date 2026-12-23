@@ -24,10 +24,10 @@ Add the desired components to your `build.sbt` file:
 // Core (required)
 libraryDependencies += "com.alecdorrington" %% "megalingual" % "{version}"
 
-// Laminar language picker, and numbers and dates as a language writes them
+// Laminar language picker
 libraryDependencies += "com.alecdorrington" %% "megalingual-laminar" % "{version}"
 
-// The browser's languages and voices, for Scala.js
+// The browser's languages and voices, and numbers and dates as a language writes them, for Scala.js
 libraryDependencies += "com.alecdorrington" %% "megalingual-web" % "{version}"
 ```
 
@@ -103,21 +103,21 @@ val app = div(
 )
 ```
 
-`Written.in(language)` marks an element as written in a language (`lang` and `dir`), and
-`Intl` sorts and lists names as a language does, and names regions as it does
-(`Intl.region("CH", German)` is `"Schweiz"`). The picker's stylesheet goes in the page's head,
-so a picker inside a shadow root is unstyled.
+`Written.in(language)` marks an element as written in a language (`lang` and `dir`). The picker's
+stylesheet goes in the page's head, so a picker inside a shadow root is unstyled.
 
 ### Numbers and dates
 
-`Intl` also writes numbers and moments as a language does, through the browser's own formatters,
+`Intl`, in `megalingual-web` as it needs a browser but no Laminar, sorts and lists names as a
+language does, and names regions as it does (`Intl.region("CH", German)` is `"Schweiz"`). It also
+writes numbers and moments as a language does, through the browser's own formatters,
 each made once for a language and kept. A moment is its milliseconds since the epoch, as
 `Date.now()` counts them, read in the browser's time zone unless another is named.
 
 ```scala
 import com.alecdorrington.megalingual.Language.*
-import com.alecdorrington.megalingual.laminar.Intl
-import com.alecdorrington.megalingual.laminar.Intl.{Detail, Sign}
+import com.alecdorrington.megalingual.web.Intl
+import com.alecdorrington.megalingual.web.Intl.{Detail, Sign}
 
 Intl.number(1234567, German)                                // "1.234.567"
 Intl.number(1234.56, BritishEnglish, decimals = 1)          // "1,234.6"

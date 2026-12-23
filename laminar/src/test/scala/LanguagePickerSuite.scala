@@ -134,19 +134,3 @@ class LanguagePickerSuite extends FunSuite:
       LanguagePicker.likeliest(found, inEnglish, "", Some(French)),
       0,
     )
-
-  test(
-    "Lists are joined as the language lists things, and names sorted as it orders words",
-  ):
-    assertEquals(
-      Intl.listed(List("A", "B", "C"), German),
-      "A, B und C",
-    )
-    assertEquals(Intl.listed(List("A"), German), "A")
-    assertEquals(
-      Intl.sorted(
-        List("Österreich", "Zypern", "Ost"),
-        German,
-      )(identity),
-      List("Ost", "Österreich", "Zypern"),
-    )

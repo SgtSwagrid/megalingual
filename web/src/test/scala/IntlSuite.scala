@@ -1,8 +1,8 @@
 package com.alecdorrington.megalingual
-package laminar
+package web
 
 import com.alecdorrington.megalingual.Language.*
-import com.alecdorrington.megalingual.laminar.Intl.{Detail, Sign}
+import com.alecdorrington.megalingual.web.Intl.{Detail, Sign}
 import munit.FunSuite
 
 class IntlSuite extends FunSuite:
@@ -19,6 +19,22 @@ class IntlSuite extends FunSuite:
   /** Text with each kind of space a plain one, as browsers differ in them. */
   private def spaced(text: String): String =
     text.replaceAll("[\\u00A0\\u202F\\u2009]", " ")
+
+  test(
+    "Lists are joined as the language lists things, and names sorted as it orders words",
+  ):
+    assertEquals(
+      Intl.listed(List("A", "B", "C"), German),
+      "A, B und C",
+    )
+    assertEquals(Intl.listed(List("A"), German), "A")
+    assertEquals(
+      Intl.sorted(
+        List("Österreich", "Zypern", "Ost"),
+        German,
+      )(identity),
+      List("Ost", "Österreich", "Zypern"),
+    )
 
   test("A region is named as its language names it, else by its code"):
     assertEquals(Intl.region("CH", German), "Schweiz")
@@ -71,6 +87,8 @@ class IntlSuite extends FunSuite:
     assertEquals(signed(-1.5, Sign.ExceptZero), "-1.5")
     assertEquals(signed(0, Sign.Always), "+0.0")
     assertEquals(signed(1.5, Sign.Negative), "1.5")
+    assertEquals(signed(-1.5, Sign.Negative), "-1.5")
+    assertEquals(signed(-0.04, Sign.Negative), "0.0")
     assertEquals(signed(-1.5, Sign.Never), "1.5")
 
   test("A percentage is written where its language writes the sign"):
@@ -170,7 +188,8 @@ class IntlSuite extends FunSuite:
     assertEquals(ago(hour - 1), "59 minutes ago")
     assertEquals(ago(hour), "1 hour ago")
     assertEquals(ago(day - 1), "23 hours ago")
-    assertEquals(ago(day), "yesterday")
+    assertEquals(ago(day), "1 day ago")
+    assertEquals(ago(2 * day - 1, German), "vor 1 Tag")
     assertEquals(ago(7 * day - 1), "6 days ago")
     assertEquals(ago(5 * minute, German), "vor 5 Minuten")
     assertEquals(
@@ -215,5 +234,5 @@ class IntlSuite extends FunSuite:
     )
     assertEquals(
       Intl.relative(noon + day, noon, BritishEnglish),
-      "tomorrow",
+      "in 1 day",
     )

@@ -1,5 +1,5 @@
 package com.alecdorrington.megalingual
-package laminar
+package web
 
 import scala.collection.mutable
 import scala.math.BigDecimal.RoundingMode
@@ -20,8 +20,11 @@ object Intl:
   /** When a number is written with its sign. */
   enum Sign(private[Intl] val display: String):
 
-    /** Only a negative number has its sign (`-2`, `0`, `2`). */
-    case Negative extends Sign("auto")
+    /**
+      * Only a negative number has its sign (`-2`, `0`, `2`), and none that
+      * rounds to zero.
+      */
+    case Negative extends Sign("negative")
 
     /** Every number but zero has its sign (`-2`, `0`, `+2`). */
     case ExceptZero extends Sign("exceptZero")
@@ -111,14 +114,14 @@ object Intl:
     */
   def region(code: String, in: Language): String =
     formatter("DisplayNames", in, "type" -> "region")
-      .flatMap(names => Try(names.of(code).asInstanceOf[js.UndefOr[String]]))
+      .map(_.of(code).asInstanceOf[js.UndefOr[String]].toOption)
       .toOption
-      .flatMap(_.toOption)
+      .flatten
       .getOrElse(code)
 
   /**
     * Writes a number as a language does, with its digits and separators
-    * (`1,234.5`, `1.234,5`, `١٬٢٣٤٫٥`).
+    * (`1,234.5`, `1.234,5`, `۱٬۲۳۴٫۵`).
     *
     * @param value
     *   The number.
@@ -144,7 +147,7 @@ object Intl:
       sign: Sign = Sign.Negative,
     )
     : String = numbers(in, decimals, sign, "style" -> "decimal")
-    .flatMap(format(_, value))
+    .map(_.format(value).asInstanceOf[String])
     .getOrElse(plain(value, decimals, sign))
 
   /**
@@ -174,8 +177,8 @@ object Intl:
       sign: Sign = Sign.Negative,
     )
     : String = numbers(in, decimals, sign, "style" -> "percent")
-    .flatMap(format(_, fraction))
-    .getOrElse(plain(fraction * 100, decimals, sign) + "%")
+    .map(_.format(fraction).asInstanceOf[String])
+    .getOrElse(plain(fraction, decimals, sign, times = 100) + "%")
 
   /**
     * Writes a moment as a language writes dates.
@@ -208,14 +211,15 @@ object Intl:
     "DateTimeFormat",
     in,
     detail.fields ++ zone.map("timeZone" -> _)*,
-  ).flatMap(format(_, moment)).getOrElse(iso(moment, detail))
+  ).map(_.format(moment).asInstanceOf[String]).getOrElse(iso(moment, detail))
 
   /**
     * Says how long before or after now a moment is, as a language does (`5
-    * minutes ago`, `yesterday`, `in 2 hours`): in seconds within a minute, in
+    * minutes ago`, `in 2 hours`, `1 day ago`): in seconds within a minute, in
     * minutes within an hour, in hours within a day and in days within a week,
-    * each rounded down. A moment a week or more away is written as a date
-    * instead.
+    * each rounded down. Days are always counted, never named (`yesterday`), as
+    * they are spans of 24 hours, not days of the calendar. A moment a week or
+    * more away is written as a date instead.
     *
     * @param moment
     *   The moment, in milliseconds since the epoch.
@@ -249,10 +253,8 @@ object Intl:
       formatter(
         "RelativeTimeFormat",
         in,
-        "numeric" -> "auto",
-      ).flatMap(relative => Try(relative.format(count, unit)))
-        .map(_.asInstanceOf[String])
-        .toOption,
+        "numeric" -> (if unit == "day" then "always" else "auto"),
+      ).map(_.format(count, unit).asInstanceOf[String]).toOption,
     )
     .getOrElse(date(moment, in, beyond, zone))
 
@@ -279,14 +281,23 @@ object Intl:
     "signDisplay"           -> sign.display,
   )
 
-  /** What a formatter writes for a number or a moment. */
-  private def format(formatter: js.Dynamic, value: Double): Try[String] =
-    Try(formatter.format(value).asInstanceOf[String])
-
-  /** A number written plainly, as no language in particular writes it. */
-  private def plain(value: Double, decimals: Int, sign: Sign): String = Try(
-    BigDecimal(value).setScale(decimals, RoundingMode.HALF_UP),
-  ).fold(_ => value.toString, signed(_, sign))
+  /**
+    * A number, some times over, written plainly, as no language in particular
+    * writes it.
+    */
+  private def plain
+    (
+      value: Double,
+      decimals: Int,
+      sign: Sign,
+      times: Int = 1,
+    )
+    : String =
+    Try((BigDecimal(value) * times).setScale(decimals, RoundingMode.HALF_UP))
+      .fold(
+        _ => (value * times).toString,
+        signed(_, sign),
+      )
 
   private def signed(value: BigDecimal, sign: Sign): String = sign match
     case Sign.Never                   => value.abs.toString
@@ -303,22 +314,22 @@ object Intl:
         else written.take(10),
     )
 
+  private val day: Double = 86400000.0
+
+  private val week: Double = 7 * day
+
   private val units: List[(String, Double)] = List(
-    "day"    -> 86400000.0,
+    "day"    -> day,
     "hour"   -> 3600000.0,
     "minute" -> 60000.0,
-    "second" -> 1000.0,
   )
 
-  private val week: Double = 7 * 86400000.0
-
   /** A span of milliseconds in the longest unit it fills, rounded down. */
-  private def span(milliseconds: Double): (Double, String) = units
-    .find((_, length) => milliseconds.abs >= length)
-    .orElse(units.lastOption)
-    .fold(0.0 -> "second")((unit, length) =>
-      (milliseconds / length).toLong.toDouble -> unit,
-    )
+  private def span(milliseconds: Double): (Double, String) =
+    val (unit, length) = units
+      .find((_, length) => milliseconds.abs >= length)
+      .getOrElse("second" -> 1000.0)
+    (milliseconds / length).toLong.toDouble -> unit
 
   /** Every formatter made, by its kind, language and options. */
   private val formatters = mutable
