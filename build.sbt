@@ -46,7 +46,7 @@ lazy val megalingual = projectMatrix
 /** The Laminar picker, and what else touches a browser's page. */
 lazy val `megalingual-laminar` = projectMatrix
   .in(file("laminar"))
-  .dependsOn(megalingual)
+  .dependsOn(megalingual, `megalingual-web`)
   .settings(
     name            := "megalingual-laminar",
     packagePrefix   := "com.alecdorrington.megalingual.laminar",
@@ -57,8 +57,8 @@ lazy val `megalingual-laminar` = projectMatrix
   .jsPlatform(scalaVersions = Seq(scala3))
 
 /**
-  * What the browser knows of its user's languages, and its voices, which say
-  * text aloud, with no Laminar.
+  * What the browser knows of its user's languages, how it writes numbers and
+  * dates in a language, and its voices, which say text aloud, with no Laminar.
   */
 lazy val `megalingual-web` = projectMatrix
   .in(file("web"))

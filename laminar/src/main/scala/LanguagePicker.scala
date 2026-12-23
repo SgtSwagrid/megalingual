@@ -1,6 +1,7 @@
 package com.alecdorrington.megalingual
 package laminar
 
+import com.alecdorrington.megalingual.web.Intl
 import com.raquo.laminar.api.L.*
 import com.raquo.laminar.codecs.Codec
 import org.scalajs.dom
