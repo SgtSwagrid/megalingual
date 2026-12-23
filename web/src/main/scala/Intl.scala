@@ -250,13 +250,29 @@ object Intl:
     : String = Option
     .when((moment - now).abs < week)(span(moment - now))
     .flatMap((count, unit) =>
-      formatter(
-        "RelativeTimeFormat",
+      spans(
         in,
-        "numeric" -> (if unit == "day" then "always" else "auto"),
-      ).map(_.format(count, unit).asInstanceOf[String]).toOption,
+        if unit == "day" then "always" else "auto",
+      ).map(_.format(count, unit).asInstanceOf[String]),
     )
     .getOrElse(date(moment, in, beyond, zone))
+
+  /**
+    * The formatter of spans of time for the nearest of a language's lineage the
+    * browser has words for: some (Swiss German) it lists without any, and
+    * writes as no language does (`+1 h`).
+    */
+  private def spans(in: Language, numeric: String): Option[js.Dynamic] = in
+    .lineage
+    .iterator
+    .flatMap(
+      formatter(
+        "RelativeTimeFormat",
+        _,
+        "numeric" -> numeric,
+      ).toOption,
+    )
+    .find(_.format(1, "hour").asInstanceOf[String] != "+1 h")
 
   private def comparison(in: Language): (String, String) => Double =
     formatter("Collator", in).fold(

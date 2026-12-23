@@ -138,7 +138,7 @@ A translated phrase is a function from the names of what it speaks of to its tex
 putting the names where it will. `Slotted` (in the core) cuts such a phrase apart at its names, so
 that an element may stand for each: a link within a sentence, in whichever order the language has
 them. Its `text` is the phrase in plain text, for an `aria-label`, and `megalingual-laminar` gives
-its `children`, the words with an element for each thing.
+`placed`, the words with an element for each thing.
 
 ```scala
 import com.alecdorrington.megalingual.Slotted
@@ -157,7 +157,7 @@ val phrase = Slotted(emma, ulysses)(_.title)(borrowed)
 
 p(
   aria.label := phrase.text, // "Readers of Emma also borrowed Ulysses."
-  phrase.children(book => a(href := book.page, book.title)),
+  phrase.placed(book => a(href := book.page, book.title)),
 )
 ```
 

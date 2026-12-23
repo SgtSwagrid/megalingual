@@ -21,7 +21,7 @@ extension [A](phrase: Slotted[A])
     *   The phrase's words and the things' elements, in order, as an element's
     *   children.
     */
-  def children(shown: A => Modifier[HtmlElement]): List[Modifier[HtmlElement]] =
+  def placed(shown: A => Modifier[HtmlElement]): List[Modifier[HtmlElement]] =
     phrase
       .parts
       .map:

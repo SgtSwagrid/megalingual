@@ -125,8 +125,8 @@ the language lists and pickers Themis and Codeswitch each had, and holds whateve
   plain where browsers differ.
 - `Slotted` (core) cuts a phrase (a function from names to text) at the names, so that elements may stand for them:
   it asks the phrase once with the names, for its `text`, and once with private-use markers (`U+E000`, the index,
-  `U+E001`), for its `parts`, so a thing named twice is there twice and one dropped is not. `laminar`'s `children`
-  (an extension, in `Placed.scala`) asks for an element at each place, as one element has only one. A phrase
+  `U+E001`), for its `parts`, so a thing named twice is there twice and one dropped is not. `laminar`'s `placed`
+  (an extension, in `Placed.scala`, named apart from Laminar's `children`) asks for an element at each place, as one element has only one. A phrase
   choosing words by a name's letters has the right text but is cut as it reads for a marker.
 - The Laminar module's tests run in Node, with no DOM, so they test only what builds no element.
 - Omnibrowser's `omnibrowser-megalingual` (`D:\omnibrowser`) and Code Switch are built against a release of this

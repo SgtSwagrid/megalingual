@@ -16,5 +16,5 @@ class PlacedSuite extends FunSuite:
   /** Built only by a browser, as Node has no DOM: here, only compiled. */
   def paragraph: HtmlElement = p(
     aria.label := phrase.text,
-    phrase.children(book => a(href := book.page, book.title)),
+    phrase.placed(book => a(href := book.page, book.title)),
   )

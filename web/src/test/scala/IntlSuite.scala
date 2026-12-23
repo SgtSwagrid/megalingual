@@ -193,6 +193,10 @@ class IntlSuite extends FunSuite:
     assertEquals(ago(7 * day - 1), "6 days ago")
     assertEquals(ago(5 * minute, German), "vor 5 Minuten")
     assertEquals(
+      ago(5 * minute, SwissGerman),
+      "vor 5 Minuten",
+    )
+    assertEquals(
       ago(5 * minute, French),
       "il y a 5 minutes",
     )
