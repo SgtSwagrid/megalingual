@@ -99,8 +99,7 @@ the language lists and pickers Themis and Codeswitch each had, and holds whateve
   without a dark `color-scheme` (Codeswitch's popup): `::-webkit-scrollbar` in Chromium and Safari (no arrows), and
   `scrollbar-color` only where those are missing (Firefox), as Chromium ignores them wherever it is set (so the list
   resets it, lest it inherit a page's). Every
-  name shown, the button's too, carries its language's `lang` and `dir`. Everything touching the browser's `Intl`
-  falls back to a plain rule where it is missing.
+  name shown, the button's too, carries its language's `lang` and `dir`.
 - `grammar` (core) holds what apps need to put words into phrases. It holds only what any language could use:
   `Gender`, `Number`, `Case`, `Countable` (forms by plural category), `Persons`, `Imperatives` and
   `Conjugated[V]` (verbs by person, `followedBy` over `map`). What one family alone has lives in that family's

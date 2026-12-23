@@ -315,11 +315,14 @@ object Intl:
         signed(_, sign),
       )
 
-  private def signed(value: BigDecimal, sign: Sign): String = sign match
-    case Sign.Never                   => value.abs.toString
-    case Sign.ExceptZero if value > 0 => s"+$value"
-    case Sign.Always if value >= 0    => s"+$value"
-    case _                            => value.toString
+  private def signed(value: BigDecimal, sign: Sign): String =
+    // Never by exponent, which `toString` writes a small number by.
+    val written = value.bigDecimal.toPlainString
+    sign match
+      case Sign.Never                   => written.stripPrefix("-")
+      case Sign.ExceptZero if value > 0 => s"+$written"
+      case Sign.Always if value >= 0    => s"+$written"
+      case _                            => written
 
   /** A moment written by ISO 8601, in UTC, as no language writes it. */
   private def iso(moment: Double, detail: Detail): String =

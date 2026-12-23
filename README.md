@@ -127,7 +127,7 @@ Intl.percent(0.71, French)                                  // "71 %"
 val published = 1709640000000.0                             // Noon in UTC, 5 March 2024.
 Intl.date(published, BritishEnglish)                        // "05/03/2024"
 Intl.date(published, German, Detail.Day)                    // "5. März"
-Intl.date(published, AmericanEnglish, Detail.Time)          // "3/5/2024, 12:00:00 PM"
+Intl.date(published, AmericanEnglish, Detail.Time, Some("UTC")) // "3/5/2024, 12:00:00 PM"
 Intl.relative(published, published + 300000, French)        // "il y a 5 minutes"
 Intl.relative(published, published + 864000000.0, English)  // "Mar 5", once a week has passed
 ```

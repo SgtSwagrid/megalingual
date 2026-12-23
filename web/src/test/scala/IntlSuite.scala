@@ -91,6 +91,19 @@ class IntlSuite extends FunSuite:
     assertEquals(signed(-0.04, Sign.Negative), "0.0")
     assertEquals(signed(-1.5, Sign.Never), "1.5")
 
+  test("A number the browser refuses is written plainly, never by exponent"):
+    def plain(value: Double, sign: Sign): String = Intl
+      .number(
+        value,
+        BritishEnglish,
+        decimals = 101,
+        sign,
+      )
+      .take(6)
+    assertEquals(plain(0, Sign.Negative), "0.0000")
+    assertEquals(plain(-1.5, Sign.Never), "1.5000")
+    assertEquals(plain(1.5, Sign.ExceptZero), "+1.500")
+
   test("A percentage is written where its language writes the sign"):
     assertEquals(
       Intl.percent(0.71, BritishEnglish),
