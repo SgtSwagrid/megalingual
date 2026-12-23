@@ -9,7 +9,7 @@ object Dependencies:
     val laminar    = "18.0.0-M5"
     val catsEffect = "3.7.1"
     val scalajsDom = "2.8.1"
-    val munit      = "1.3.6"
+    val munit      = "1.3.7"
 
     val munitCatsEffect = "2.2.1"
 
@@ -17,11 +17,11 @@ object Dependencies:
 
   lazy val laminar = libraryDependencies += "com.raquo" %% "laminar" % V.laminar
 
-  lazy val catsEffect =
-    libraryDependencies += "org.typelevel" %% "cats-effect" % V.catsEffect
+  lazy val catsEffect = libraryDependencies +=
+    "org.typelevel" %% "cats-effect" % V.catsEffect
 
-  lazy val scalajsDom =
-    libraryDependencies += "org.scala-js" %% "scalajs-dom" % V.scalajsDom
+  lazy val scalajsDom = libraryDependencies +=
+    "org.scala-js" %% "scalajs-dom" % V.scalajsDom
 
   lazy val munit = libraryDependencies ++=
     Seq("org.scalameta" %% "munit" % V.munit % Test)
