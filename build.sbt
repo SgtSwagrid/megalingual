@@ -91,5 +91,10 @@ lazy val `megalingual-root` = project
       `megalingual-laminar`.js(scala3),
       `megalingual-web`.js(scala3),
     ),
-    ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Megalingual"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Megalingual") ++ after.drop(2)
+    },
   )
