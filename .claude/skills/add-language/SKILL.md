@@ -44,7 +44,7 @@ anything else; write the data yourself, checking it against CLDR where that help
 4. **Every language's name in it.** A root's `names` names every language, itself too, in `Language.all`'s
    order, as `override def names: PartialFunction[Language, String]` of `case <Language> => "<name>"`. A variety's
    names only those it names otherwise than its parent, as `EuropeanPortuguese.scala` does, or none at all.
-5. **Check.** Run `sbt "scalafmtAll; testFull"`, with `WERROR=1` set as CI has it. The tests check that every
+5. **Check.** Run `sbt "scalafmtRepo; testFull"`, with `WERROR=1` set as CI has it. The tests check that every
    language names every other in its `names` (or its parent's), that no name repeats within a language, that no
    variety repeats its parent's name, that codes are distinct and each finds its language, that each parent is
    listed before its varieties, and that every language has a plural category for every count. Add a row for the
