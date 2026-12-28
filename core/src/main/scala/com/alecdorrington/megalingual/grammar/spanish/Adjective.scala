@@ -3,7 +3,7 @@ package com.alecdorrington.megalingual.grammar.spanish
 import com.alecdorrington.megalingual.grammar.Spelling
 import com.alecdorrington.megalingual.grammar.romance.Agreement
 
-/** Spanish adjectives and participles, which agree as [[Agreement]]s. */
+/** Spanish adjectives and participles, which agree as [[romance.Agreement]]s. */
 object Adjective:
 
   /**

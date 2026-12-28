@@ -3,7 +3,7 @@ package com.alecdorrington.megalingual.grammar.catalan
 import com.alecdorrington.megalingual.grammar.Spelling
 import com.alecdorrington.megalingual.grammar.romance.Agreement
 
-/** Catalan adjectives and participles, which agree as [[Agreement]]s. */
+/** Catalan adjectives and participles, which agree as [[romance.Agreement]]s. */
 object Adjective:
 
   /** Endings and the feminine's, the longest first. */

@@ -3,7 +3,7 @@ package com.alecdorrington.megalingual.grammar.french
 import com.alecdorrington.megalingual.grammar.Spelling
 import com.alecdorrington.megalingual.grammar.romance.Agreement
 
-/** French adjectives and participles, which agree as [[Agreement]]s. */
+/** French adjectives and participles, which agree as [[romance.Agreement]]s. */
 object Adjective:
 
   /** Endings and the feminine's, the longest first. */
