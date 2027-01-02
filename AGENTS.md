@@ -12,7 +12,7 @@ Keep it concise and actionable.
 ## Project overview
 
 This is a Scala library of languages with their names and flags, and a Laminar picker for choosing one. It replaces
-the language lists and pickers Themis and Codeswitch each had, and holds whatever about a language is not one app's, its grammar included.
+the language lists and pickers that the apps using it each had, and holds whatever about a language is not one app's, its grammar included.
 
 - Three modules: `megalingual` (`core/`, JVM and Scala.js, depending on circe alone), `megalingual-laminar`
   (`laminar/`, Scala.js alone, on Laminar 18) and `megalingual-web` (`web/`, Scala.js alone, on cats-effect and
@@ -128,9 +128,9 @@ the language lists and pickers Themis and Codeswitch each had, and holds whateve
   (an extension, in `Placed.scala`, named apart from Laminar's `children`) asks for an element at each place, as one element has only one. A phrase
   choosing words by a name's letters has the right text but is cut as it reads for a marker.
 - The Laminar module's tests run in Node, with no DOM, so they test only what builds no element.
-- Omnibrowser's `omnibrowser-megalingual` (`D:\omnibrowser`) and Code Switch are built against a release of this
-  library, so a change to `Language`'s API needs them moved to the next release, Omnibrowser first, as Code Switch
-  links Omnibrowser's module too.
+- Omnibrowser's `omnibrowser-megalingual` and Code Switch build this library from source, at the commit of `main`
+  their builds name, so a change to `Language`'s API needs that commit moved in both, Omnibrowser first, as Code
+  Switch links Omnibrowser's module too and must name the commit Omnibrowser builds.
 
 ### Gotchas
 
